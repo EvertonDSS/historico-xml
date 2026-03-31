@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Histórico Escolar XML</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Visualizador de Histórico Escolar XML</h1>
+            <p>Faça upload do seu arquivo XML para visualizar o histórico escolar de forma organizada</p>
+        </header>
+
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box">
+                <input type="file" id="xmlFileInput" accept=".xml" hidden>
+                <label for="xmlFileInput" class="upload-label">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Clique para selecionar ou arraste o arquivo XML aqui</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="content-section" id="contentSection" style="display: none;">
+            <!-- Informações do Aluno -->
+            <section class="info-section">
+                <h2>👤 Informações do Aluno</h2>
+                <div class="info-grid" id="alunoInfo"></div>
+            </section>
+
+            <!-- Informações do Curso -->
+            <section class="info-section">
+                <h2>🎓 Informações do Curso</h2>
+                <div class="info-grid" id="cursoInfo"></div>
+            </section>
+
+            <!-- Informações da IES -->
+            <section class="info-section">
+                <h2>🏛️ Instituição de Ensino Superior</h2>
+                <div class="info-grid" id="iesInfo"></div>
+            </section>
+
+            <!-- Disciplinas -->
+            <section class="disciplinas-section">
+                <div class="section-header">
+                    <h2>📖 Disciplinas</h2>
+                    <div class="controls">
+                        <input type="text" id="searchInput" placeholder="🔍 Buscar disciplina..." class="search-input">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="all">Todas</option>
+                            <option value="aprovado">Aprovadas</option>
+                            <option value="reprovado">Reprovadas</option>
+                        </select>
+                        <select id="periodoFilter" class="filter-select">
+                            <option value="all">Todos os períodos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="stats-bar">
+                    <span id="totalDisciplinas">Total: 0</span>
+                    <span id="aprovadasCount">Aprovadas: 0</span>
+                    <span id="reprovadasCount">Reprovadas: 0</span>
+                    <span id="cargaHorariaTotal">Carga Horária Total: 0h</span>
+                </div>
+                <div class="disciplinas-grid" id="disciplinasGrid"></div>
+            </section>
+
+            <button class="btn-secondary" id="resetBtn">Carregar Novo Arquivo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
